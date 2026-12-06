@@ -94,6 +94,25 @@ Adding the site improves the mixed-site score but not the unseen-site score.
 
 The latest model uses early-signal features only. Its scores are lower, but it gives a fairer picture of how well ADHD can be predicted before a diagnosis. For reference, a model that always predicts "no ADHD" has a PR-AUC of 0.169. For every NSCH model, the difference between the mixed-state and unseen-state tests was less than 0.003 ROC-AUC.
 
+## Selected Final Model
+
+Our final model is **gradient boosting (`HistGradientBoostingClassifier`) on the NSCH early-signal features (E1)**, with the decision threshold chosen on the training states only. It is in `code/Final_NSCH_2023_2025_ADHD_Cross_State_Generalization.ipynb` (see the "Selected Final Model" section at the top of the notebook).
+
+| Unseen states (leave-one-state-out) | Precision | Recall | F1 | ROC-AUC | PR-AUC |
+|---|---|---|---|---|---|
+| Final model: gradient boosting, early-signal features (E1) | 0.454 | 0.566 | 0.504 | 0.806 | 0.505 |
+| For comparison: always predict "no ADHD" | – | – | – | 0.500 | 0.169 |
+| For comparison: demographics only | – | – | – | 0.589 | 0.204 |
+
+**Why we picked it**
+
+- **It fits our research question.** We want to know how well ADHD can be predicted from information that is available before a diagnosis. The early-signal set leaves out current behavior, school and other-diagnosis questions, as well as treatment, medication, race, ethnicity, insurance and the state.
+- **Higher-scoring models partly recognize children who are already diagnosed.** Feature set N reached F1 0.671 and ROC-AUC 0.907, but it uses answers a parent may give because the child already has ADHD (`memorycond`, `hcability`). We report it only for comparison.
+- **It works in states it has never seen.** Results on mixed and unseen states differ by less than 0.003 ROC-AUC, and the model is clearly better than chance and than a demographics-only model.
+- **A simpler model was enough.** Trying 14 algorithms, Optuna tuning and ensembles added almost nothing.
+
+**Limitations.** Some early-signal items (early developmental diagnoses, parent stress) may partly follow ADHD-like behavior. Precision is low, especially in states where reported ADHD is less common, and the label is a parent report rather than a clinical diagnosis. The model is for research only and must not be used to screen or diagnose children.
+
 ## Repository Structure
 
 GitHub repository: https://github.com/Eyasushewangizaw/adhd200_project_ML
