@@ -1,8 +1,14 @@
-# ADHD Prediction Across Hospitals and U.S. States
+# Does an ADHD Model Generalize to Unseen Sites?
+
+Abenezer Ghiday and Eyasu Shiferaw
+
+Minnesota State University, Mankato
+
+CIS 631 – Machine Learning
 
 ## About the Project
 
-This is our course project for CIS 631 Machine Learning at Minnesota State University, Mankato. We study whether a machine learning model that predicts ADHD still works when it is tested on a hospital or U.S. state it has never seen.
+This is our course project. We study whether a machine learning model that predicts ADHD still works when it is tested on a hospital or U.S. state it has never seen.
 
 Most ADHD prediction studies mix data from all sites when they split it into training and test sets. A model can then score well by learning which site a child came from instead of learning anything about ADHD. We compare that usual setup with a stricter test on unseen sites.
 
@@ -30,7 +36,7 @@ These are research models only. They are not tools for diagnosing or screening c
 
 ## Datasets
 
-All data are in the `data_set/` folder.
+All data are in the `data_set/` folder. The NSCH survey files are stored as a ZIP file (`NSCH_2023_2025.zip`), which must be extracted before running the notebooks (see How to Run).
 
 | Dataset | What it contains | Files | Source |
 |---|---|---|---|
@@ -90,6 +96,8 @@ The latest model uses early-signal features only. Its scores are lower, but it g
 
 ## Repository Structure
 
+GitHub repository: https://github.com/Eyasushewangizaw/adhd200_project_ML
+
 ```
 README.md
 code/
@@ -138,13 +146,12 @@ data_set/
    ```
    pip install numpy pandas scipy scikit-learn statsmodels matplotlib seaborn joblib shap xgboost lightgbm catboost imbalanced-learn optuna jupyter
    ```
-3. Start Jupyter, open a notebook in `code/` and run all cells from top to bottom.
+3. Extract the ZIP dataset files before running the notebooks. Unzip `data_set/NSCH_2023_2025.zip` inside `data_set/`, so that the survey files end up in `data_set/NSCH_2023_2025/`:
+   ```
+   cd data_set
+   unzip NSCH_2023_2025.zip
+   cd ..
+   ```
+4. Start Jupyter, open a notebook in `code/` and run all cells from top to bottom.
    - Each notebook first moves to the repository root, so it can be started from `code/` or from the root.
-   - The NSCH notebooks unzip `data_set/NSCH_2023_2025.zip` automatically the first time they run.
    - Results, figures and saved models are written to an `output/` folder, which is not tracked in Git.
-
-## Authors
-
-Abenezer Ghiday and Eyasu Shiferaw
-
-GitHub repository: https://github.com/Eyasushewangizaw/adhd200_project_ML (branch `abenezer_main`)
