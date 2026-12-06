@@ -101,9 +101,9 @@ GitHub repository: https://github.com/Eyasushewangizaw/adhd200_project_ML
 ```
 README.md
 code/
+    Final_ADHD_Cross_State_Generalization.ipynb
     ADHD200_Pipeline .ipynb
     phenotypic_baseline.ipynb
-    ADHD_Cross_State_Generalization_Improved.ipynb
     ADHD_Cross_State_Generalization_Better_Features.ipynb
     ADHD_Cross_State_Generalization_Research.ipynb
     ADHD_Cross_State_Generalization_Research 1 (3).ipynb
@@ -121,9 +121,9 @@ data_set/
 
 | Notebook | Dataset | Contents |
 |---|---|---|
+| `Final_ADHD_Cross_State_Generalization.ipynb` | NSCH | Parts I–II: feature sets, threshold tuning and model comparison. Part III: early-signal model, calibration, state differences and comparison with earlier NSCH studies |
 | `ADHD200_Pipeline .ipynb` (note the space before `.ipynb`) | ADHD-200 brain MRI | Connectivity features; mixed-site vs unseen-site testing |
 | `phenotypic_baseline.ipynb` | ADHD-200 phenotypic | Part I: 776-child baseline. Part II: 947 children, site checks, repeated seeds, permutation tests, analysis of model performance |
-| `ADHD_Cross_State_Generalization_Improved.ipynb` | NSCH | Parts I–II: feature sets, threshold tuning and model comparison. Part III: early-signal model, calibration, state differences and comparison with earlier NSCH studies |
 
 **Earlier experiments**
 
@@ -132,7 +132,7 @@ data_set/
 | `ADHD_Cross_State_Generalization_Research.ipynb` | First NSCH notebook: six models, four split methods, SHAP |
 | `ADHD_Cross_State_Generalization_Research 1 (3).ipynb` | Shorter, earlier version of the first NSCH notebook |
 | `ADHD_Cross_State_Generalization_Research_full_analysis.ipynb` | Longer first analysis, written for the 2024–2025 files only. It does not run unchanged on the three-year data, because the 2023 survey does not include the `moves` question |
-| `ADHD_Cross_State_Generalization_Better_Features.ipynb` | Tests whether better features help more than extra tuning. It reads results from the Improved notebook, so run that one first |
+| `ADHD_Cross_State_Generalization_Better_Features.ipynb` | Tests whether better features help more than extra tuning. It reads results from `Final_ADHD_Cross_State_Generalization.ipynb`, so run that one first |
 
 ## How to Run
 
