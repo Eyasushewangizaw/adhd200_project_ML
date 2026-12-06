@@ -1,74 +1,88 @@
-# adhd200_project_ML
+# Does an ADHD Model Work at a New Site?
 
-**When does an ADHD model fail at a new site?** One research question tested on two datasets:
+Abenezer Ghiday and Eyasu Shiferaw
+CIS 631 Machine Learning, Minnesota State University, Mankato
 
-* **ADHD-200, phenotypic data only:** 947 labelled children from 9 research sites. Inputs are age, sex, handedness, IQ, medication status and site.
-* **National Survey of Children's Health (NSCH) 2023–2025:** 103,353 children aged 6–17 from 51 state-level areas.
+Repository: https://github.com/Eyasushewangizaw/adhd200_project_ML (branch `abenezer_main`)
 
-The models predict a site's research diagnosis (ADHD-200) or a parent's report of a provider diagnosis (NSCH). They are evaluation research, not diagnostic or screening tools.
+## Overview
 
-Abenezer Ghiday & Eyasu Shiferaw · CIS 631 Machine Learning · Minnesota State University, Mankato
+Most ADHD prediction models are tested on data from the same hospitals or regions they were trained on. That can make a model look better than it is, because it may be learning *where* the data came from instead of anything about ADHD. In this project we test models on sites they have never seen and compare that to the usual mixed-site test.
 
-## Notebooks
+We use two datasets that sit at opposite ends:
 
-| Notebook | What it contains |
-|---|---|
-| `phenotypic_baseline.ipynb` | ADHD-200 phenotypic study. **Part I:** the original 776-subject baseline. **Part II:** the professor's feedback (947 subjects, site audit, confound-only models, corrected LOSO reporting, rerun without Pittsburgh and WashU, 10 seeds, permutation and gap tests, failure analysis of KKI and Peking_2, label shift). |
-| `ADHD_Cross_State_Generalization_Improved.ipynb` | NSCH study. **Parts I–II:** feature sets, thresholds, 14 algorithms, Optuna tuning, fairness. **Part III:** the professor's feedback (early-signal headline, label-adjacent flags, 10 seeds, gap and permutation tests, calibration, label shift, state audit, state-ID test, prior-study and leakage comparison, failure analysis, threats to validity). |
-| `ADHD_Cross_State_Generalization_Research.ipynb` | First NSCH notebook (Presentation 5 results). |
-| `ADHD200_Pipeline .ipynb` | Earlier ADHD-200 connectivity (MRI) pipeline, kept for reference; not part of the current phenotypic-only scope. |
+- **ADHD-200**, where each hospital recruited its own children and collected data its own way, so the site is tied to both the inputs and the label.
+- **NSCH 2023–2025**, a national survey that asks the same questions in every U.S. state, so there is no "site" difference in how the data were collected.
 
-## Data
+The models are research models only. They are not meant for diagnosing or screening children.
 
-All data is in the repository. The NSCH survey files are stored as one zip file, `data/NSCH_2023_2025_topical_Stata.zip` (17 MB).
+### Research questions
 
-| Folder | Source |
-|---|---|
-| `data/ADHD200_training_pheno/`, `data/ADHD200_testing_pheno/` | ADHD-200 phenotypic files per site (training and test release) |
-| `data/NITRC-multi-file-downloads/adhd200_preprocessed_phenotypics.tsv` | ADHD-200 preprocessed-release phenotypics; provides the test-release diagnoses (Brown's 26 are "pending" and excluded) |
-| `data/NSCH_2023_2025_topical_Stata.zip` → unzips to `data/NSCH 2023–2025/nsch_2023e_topical.dta`, `nsch_2024e_topical.dta`, `nsch_2025e_topical.dta` | U.S. Census Bureau NSCH topical public-use files (https://www.census.gov/programs-surveys/nsch/data/datasets.html) |
-| `reference/nsch_topical_labels.json` | NSCH variable descriptions and answer codes |
+1. How much worse does a model do at a new hospital or state than on a mixed-site test?
+2. When it does worse, why? Is it the people at that site or the way the site collected its data?
+3. Can the inputs tell which hospital or state a child came from?
+4. Is the model picking up ADHD, or just age, sex and site differences?
 
-## Reproduce the main results
+## Datasets
 
-1. Unzip the NSCH data inside `data/` (`cd data && unzip NSCH_2023_2025_topical_Stata.zip`). Use the repository root as the working directory.
-2. Create an environment with the versions below (Anaconda, Python 3.14).
-3. Run `phenotypic_baseline.ipynb` top to bottom. This takes about 25 minutes on 18 cores and writes `output/adhd200_phenotypic_partII/`.
-4. Run `ADHD_Cross_State_Generalization_Improved.ipynb`:
-   * **Part III only:** run Sections 1–3 (setup), then Part III. This takes about 1 hour and writes `output/nsch_partIII/`.
-   * **Full run:** Parts I–II took about 20.5 hours (Section 22 is about 11 hours), and Part III adds about 1 hour.
-5. Random seed: 42 everywhere. The repeated runs use seeds 0–9.
+Everything is in `data_set/`.
 
-**Library versions used for this run:** Python 3.14.6 · scikit-learn 1.9.0 · XGBoost 3.4.1 · LightGBM 4.7.0 · CatBoost 1.2.10 · imbalanced-learn 0.14.2 · Optuna 5.0.0, plus numpy, pandas, statsmodels and SHAP. Exact versions are written to `output/nsch_partIII/environment_versions.json` and `output/adhd200_phenotypic_partII/environment_versions.json`.
+| Dataset | Location | Description | Source |
+|---|---|---|---|
+| ADHD-200 resting-state fMRI | `data_set/ADHD200_CC200_TCs_filtfix/` | Preprocessed brain-region time series (CC200 atlas, 200 regions) for the 776 training subjects from 9 sites | [ADHD-200 Consortium](http://fcon_1000.projects.nitrc.org/indi/adhd200/), Athena preprocessing by the [Neuro Bureau](https://www.nitrc.org/plugins/mwiki/index.php/neurobureau:AthenaPipeline) |
+| ADHD-200 phenotypic | `data_set/ADHD200_training_pheno/`, `data_set/ADHD200_testing_pheno/` | Age, sex, handedness, IQ, medication status and diagnosis for each site (training and test release) | ADHD-200 Consortium |
+| ADHD-200 phenotypic (combined) | `data_set/NITRC-multi-file-downloads/adhd200_preprocessed_phenotypics.tsv` | Gives the diagnoses for the test release, which brings the phenotypic sample to 947 children | NITRC |
+| NSCH 2023–2025 | `data_set/NSCH_2023_2025.zip` | Topical survey files (`.dta`) and the Census codebooks (`.do`) for 2023, 2024 and 2025 | [U.S. Census Bureau](https://www.census.gov/programs-surveys/nsch/data/datasets.html) |
+| NSCH labels | `data_set/nsch_topical_labels.json` | Variable descriptions and answer codes taken from the Census codebooks | U.S. Census Bureau |
 
-## Settings, fold assignments and feature lists
+The NSCH files are kept zipped. The notebooks unzip them into `data_set/NSCH_2023_2025/` the first time they run, or you can unzip them yourself.
 
-| File | Contents |
-|---|---|
-| `output/nsch_improved/experiment_settings.json` | Locked NSCH feature sets (R, E1, D, N), exclusions, never-inputs, tuned settings, the 11 untouched states |
-| `output/nsch_partIII/variables_roles_recodes.csv` | Every NSCH variable: description, tier, role (E1 / label-adjacent / excluded / audit-only), recode, % missing |
-| `output/nsch_partIII/state_fold_assignment.csv` | Each state's LOSO fold, GroupKFold fold and grouped fold for seeds 0–9 |
-| `output/nsch_partIII/child_split_assignment.csv.gz` | Random-split assignment of every child (by household ID) |
-| `output/adhd200_phenotypic_partII/subjects_947.csv` | Every ADHD-200 subject with site, release, label and recoded inputs |
-| `output/adhd200_phenotypic_partII/site_table.csv`, `subtype_coding.csv`, `missingness_by_site.csv` | Site list, subtype collapse and missing data by site |
+## Code
 
-## Where every table and figure comes from
+All notebooks are in `code/`.
 
-| Result | File |
-|---|---|
-| ADHD-200 mixed vs LOSO, all feature sets, 10 seeds | `output/adhd200_phenotypic_partII/all_results_by_seed.csv`, `summary_mixed_vs_loso.csv` |
-| ADHD-200 corrected LOSO reporting, per-site metrics | `loso_corrected_reporting.csv`, `loso_per_site_phenotypeB_LR.csv` |
-| ADHD-200 permutation test, gap test | `permutation_test_loso_auc.csv`, `gap_test_mixed_vs_loso.csv` |
-| ADHD-200 site audit, confound checks | `site_audit.csv`, `site_audit_permutation.csv`, `confound_checks.csv` |
-| ADHD-200 failure analysis, label shift | `failure_analysis_sites.csv`, `label_shift_correction.csv`, `em_site_rate_estimates.csv` |
-| NSCH every model × protocol | `output/nsch_partIII/results_all_models_protocols.csv`, `models_by_validation_strategy.csv` |
-| NSCH 10 seeds, gap test, permutation tests | `repeated_seeds_mixed_vs_grouped.csv`, `gap_test_mixed_vs_loso.csv`, `permutation_test_loso_auc.csv` |
-| NSCH calibration, label shift, covariate shift | `calibration_summary.csv`, `calibration_by_state_loso.csv`, `label_shift_correlations.csv`, `shift_drivers.csv`, `label_shift_correction.csv` |
-| NSCH state audit, state-ID test | `state_audit.csv`, `state_audit_permutation.csv`, `state_id_test.csv`, `demographic_confound_checks.csv` |
-| NSCH prior-study and leakage comparison | `prior_study_feature_pools.csv`, `prior_study_m_style_protocol.csv` |
-| NSCH failure analysis, fairness, weights | `failure_analysis.csv`, `state_profile_E1.csv`, `fairness_E1_N_loso.csv`, `weighted_vs_unweighted.csv` |
-| Figures | `output/adhd200_phenotypic_partII/figures/`, `output/nsch_partIII/figures/` |
+| Notebook | Dataset | What it does |
+|---|---|---|
+| `ADHD200_Pipeline .ipynb` | ADHD-200 fMRI | Builds connectivity features from the brain time series and compares mixed-site and leave-one-site-out results |
+| `phenotypic_baseline.ipynb` | ADHD-200 phenotypic | Part I is the 776-subject baseline. Part II covers 947 subjects, the site-prediction audit, confound-only models, corrected leave-one-site-out reporting, repeated seeds, permutation tests and the failure analysis for KKI and Peking_2 |
+| `ADHD_Cross_State_Generalization_Improved.ipynb` | NSCH | Main NSCH notebook. Parts I–II cover feature sets, thresholds, model comparison and tuning. Part III covers the early-signal model, calibration, label shift, the state audit and the comparison with earlier NSCH studies |
+| `ADHD_Cross_State_Generalization_Better_Features.ipynb` | NSCH | Tests whether better features, rather than more tuning, help in unseen states. It reads results from the Improved notebook, so run that one first |
+| `ADHD_Cross_State_Generalization_Research.ipynb` | NSCH | First NSCH notebook (six models, four split methods, SHAP) |
+| `ADHD_Cross_State_Generalization_Research 1 (3).ipynb` | NSCH | Shorter, earlier version of the first NSCH notebook (from Eyasu's branch) |
+| `ADHD_Cross_State_Generalization_Research_full_analysis.ipynb` | NSCH | Earlier full analysis written for the 2024–2025 files |
 
-## Reports
+Results, figures and saved models are written to `output/` when a notebook runs. That folder is not tracked in Git.
 
-`reports/` holds the research proposal (`ADHD_Generalization_Research_Proposal.docx`), the progress presentation (`ADHD_Generalization_Progress_Presentation.pptx`) and the feedback implementation summary (`Feedback_Implementation_Summary.docx`).
+## Methodology
+
+**Evaluation.** Every model is tested two ways:
+
+- **Mixed-site test:** stratified 5-fold cross-validation with all sites shuffled together (repeated over 10 seeds for ADHD-200).
+- **New-site test:** leave one hospital or state out, train on the rest, test on the one left out, and repeat for every site.
+
+The gap between the two shows how much a model depends on knowing the site. For NSCH we also use grouped k-fold by state, 11 states held out from the start, and a time test (train on 2023–2024, test on 2025).
+
+**ADHD-200 fMRI.** For each subject we correlate the time series of every pair of brain regions, drop region pairs that are missing for every subject, then fill the rest with the mean, standardize, reduce to 100 PCA components and fit logistic regression.
+
+**ADHD-200 phenotypic.** Inputs are age, sex, handedness, full-scale IQ, medication status and site, in several feature sets. Any ADHD subtype counts as ADHD. Models are logistic regression and random forest, with all preprocessing done inside each fold. We also check whether the inputs can predict the site, run confound-only models, use permutation tests, and report bootstrap confidence intervals.
+
+**NSCH.** The sample is 103,353 children aged 6–17 in 51 states (the 50 states and DC). The label is a parent's report that a doctor said the child has ADHD. We keep early-signal inputs separate from answers that can follow a diagnosis (label-adjacent), and never use treatment or medication items. We compare logistic regression, linear SVM, random forest, gradient boosting and other models. The decision threshold is chosen on training states only, and we also check calibration, label shift between states and fairness across groups.
+
+Seed 42 is used throughout.
+
+## Running the project
+
+1. Clone the repository and switch to the branch:
+   ```
+   git clone https://github.com/Eyasushewangizaw/adhd200_project_ML.git
+   cd adhd200_project_ML
+   git checkout abenezer_main
+   ```
+2. Set up Python 3.14 (we used Anaconda) with these packages: numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib, seaborn, joblib, shap, xgboost, lightgbm, catboost, imbalanced-learn and optuna. Our runs used pandas 3.0.3, scikit-learn 1.9.0 and XGBoost 3.4.1.
+3. Open a notebook in `code/` and run it top to bottom. Each notebook first moves to the repository root, so it can be started from `code/` or from the root. The NSCH data are unzipped automatically on the first run.
+
+Run times on our machine (18 cores):
+
+- `ADHD200_Pipeline .ipynb`: a few minutes.
+- `phenotypic_baseline.ipynb`: about 20 minutes.
+- `ADHD_Cross_State_Generalization_Improved.ipynb`: about 1 hour for the setup sections plus Part III. A full run including Parts I–II took about 20 hours.
