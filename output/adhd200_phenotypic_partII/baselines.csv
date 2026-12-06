@@ -1,3 +1,0 @@
-Data,Majority-class accuracy,Majority balanced accuracy,Chance ROC-AUC,PR-AUC floor (ADHD rate)
-all 9 sites,0.617740232312566,0.5,0.5,0.382259767687434
-without Pittsburgh & WashU,0.5456852791878173,0.5,0.5,0.4543147208121827
