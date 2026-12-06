@@ -18,18 +18,20 @@ Abenezer Ghiday & Eyasu Shiferaw · CIS 631 Machine Learning · Minnesota State 
 | `ADHD_Cross_State_Generalization_Research.ipynb` | First NSCH notebook (Presentation 5 results). |
 | `ADHD200_Pipeline .ipynb` | Earlier ADHD-200 connectivity (MRI) pipeline, kept for reference; not part of the current phenotypic-only scope. |
 
-## Data (not in the repository)
+## Data
+
+All data is in the repository. The NSCH survey files are stored as one zip file, `data/NSCH_2023_2025_topical_Stata.zip` (17 MB).
 
 | Folder | Source |
 |---|---|
 | `data/ADHD200_training_pheno/`, `data/ADHD200_testing_pheno/` | ADHD-200 phenotypic files per site (training and test release) |
 | `data/NITRC-multi-file-downloads/adhd200_preprocessed_phenotypics.tsv` | ADHD-200 preprocessed-release phenotypics; provides the test-release diagnoses (Brown's 26 are "pending" and excluded) |
-| `data/NSCH 2023–2025/nsch_2023e_topical.dta`, `nsch_2024e_topical.dta`, `nsch_2025e_topical.dta` | U.S. Census Bureau NSCH topical public-use files (https://www.census.gov/programs-surveys/nsch/data/datasets.html) |
+| `data/NSCH_2023_2025_topical_Stata.zip` → unzips to `data/NSCH 2023–2025/nsch_2023e_topical.dta`, `nsch_2024e_topical.dta`, `nsch_2025e_topical.dta` | U.S. Census Bureau NSCH topical public-use files (https://www.census.gov/programs-surveys/nsch/data/datasets.html) |
 | `reference/nsch_topical_labels.json` | NSCH variable descriptions and answer codes |
 
 ## Reproduce the main results
 
-1. Put the data files in the folders above. Use the repository root as the working directory.
+1. Unzip the NSCH data inside `data/` (`cd data && unzip NSCH_2023_2025_topical_Stata.zip`). Use the repository root as the working directory.
 2. Create an environment with the versions below (Anaconda, Python 3.14).
 3. Run `phenotypic_baseline.ipynb` top to bottom. This takes about 25 minutes on 18 cores and writes `output/adhd200_phenotypic_partII/`.
 4. Run `ADHD_Cross_State_Generalization_Improved.ipynb`:
