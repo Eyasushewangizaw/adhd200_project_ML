@@ -1,0 +1,43 @@
+{
+  "XGBoost": {
+    "n_estimators": 800,
+    "learning_rate": 0.014233048433312988,
+    "max_depth": 7,
+    "min_child_weight": 19.318982734572167,
+    "subsample": 0.5748143448354706,
+    "colsample_bytree": 0.5789625195544075,
+    "reg_lambda": 7.374514395602566,
+    "reg_alpha": 0.07538569822819428,
+    "scale_pos_weight": 1.0
+  },
+  "LightGBM": {
+    "n_estimators": 900,
+    "learning_rate": 0.013129763269038546,
+    "num_leaves": 31,
+    "min_child_samples": 89,
+    "subsample": 0.602962773963041,
+    "colsample_bytree": 0.9541908129444413,
+    "reg_lambda": 0.0067972848857942945,
+    "reg_alpha": 0.031101026009723927,
+    "class_weight": null
+  },
+  "CatBoost": {
+    "iterations": 600,
+    "learning_rate": 0.03502399482453862,
+    "depth": 8,
+    "l2_leaf_reg": 29.54945438053701,
+    "random_strength": 4.941484688660697,
+    "auto_class_weights": "Balanced"
+  },
+  "Random Forest": {
+    "max_features": 0.12133092371298185,
+    "min_samples_leaf": 6,
+    "max_depth": 20,
+    "class_weight": "balanced_subsample"
+  },
+  "Logistic Regression": {
+    "C": 0.33482633364264874,
+    "l1_ratio": 0.5,
+    "class_weight": null
+  }
+}

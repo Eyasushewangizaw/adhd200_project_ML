@@ -1,0 +1,1840 @@
+{
+ "subjects": 947,
+ "adhd": 362,
+ "sites": [
+  "KKI",
+  "NYU",
+  "NeuroIMAGE",
+  "OHSU",
+  "Peking_1",
+  "Peking_2",
+  "Peking_3",
+  "Pittsburgh",
+  "WashU"
+ ],
+ "baselines": [
+  {
+   "Data": "all 9 sites",
+   "Majority-class accuracy": 0.6177,
+   "Majority balanced accuracy": 0.5,
+   "Chance ROC-AUC": 0.5,
+   "PR-AUC floor (ADHD rate)": 0.3823
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Majority-class accuracy": 0.5457,
+   "Majority balanced accuracy": 0.5,
+   "Chance ROC-AUC": 0.5,
+   "PR-AUC floor (ADHD rate)": 0.4543
+  }
+ ],
+ "summary": [
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6323,
+   "PR-AUC": 0.4519,
+   "Accuracy": 0.5871,
+   "Balanced accuracy": 0.6142,
+   "F1": 0.5745
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6479,
+   "PR-AUC": 0.4864,
+   "Accuracy": 0.6022,
+   "Balanced accuracy": 0.6313,
+   "F1": 0.5919
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.5857,
+   "PR-AUC": 0.4148,
+   "Accuracy": 0.5734,
+   "Balanced accuracy": 0.5863,
+   "F1": 0.5346
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6243,
+   "PR-AUC": 0.4459,
+   "Accuracy": 0.5914,
+   "Balanced accuracy": 0.6091,
+   "F1": 0.5614
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.628,
+   "PR-AUC": 0.4357,
+   "Accuracy": 0.6051,
+   "Balanced accuracy": 0.5856,
+   "F1": 0.4932
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7727,
+   "PR-AUC": 0.6258,
+   "Accuracy": 0.6999,
+   "Balanced accuracy": 0.7217,
+   "F1": 0.6748
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6312,
+   "PR-AUC": 0.4582,
+   "Accuracy": 0.6051,
+   "Balanced accuracy": 0.6045,
+   "F1": 0.5383
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7604,
+   "PR-AUC": 0.589,
+   "Accuracy": 0.7068,
+   "Balanced accuracy": 0.7192,
+   "F1": 0.668
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7157,
+   "PR-AUC": 0.6695,
+   "Accuracy": 0.6959,
+   "Balanced accuracy": 0.6554,
+   "F1": 0.5486
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.839,
+   "PR-AUC": 0.774,
+   "Accuracy": 0.7573,
+   "Balanced accuracy": 0.7592,
+   "F1": 0.7073
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7234,
+   "PR-AUC": 0.6212,
+   "Accuracy": 0.6853,
+   "Balanced accuracy": 0.6674,
+   "F1": 0.5895
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.8375,
+   "PR-AUC": 0.7566,
+   "Accuracy": 0.764,
+   "Balanced accuracy": 0.7661,
+   "F1": 0.7151
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7421,
+   "PR-AUC": 0.6543,
+   "Accuracy": 0.68,
+   "Balanced accuracy": 0.6721,
+   "F1": 0.6039
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7642,
+   "PR-AUC": 0.6982,
+   "Accuracy": 0.6955,
+   "Balanced accuracy": 0.6874,
+   "F1": 0.6211
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7195,
+   "PR-AUC": 0.6303,
+   "Accuracy": 0.661,
+   "Balanced accuracy": 0.6514,
+   "F1": 0.5793
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7523,
+   "PR-AUC": 0.677,
+   "Accuracy": 0.6774,
+   "Balanced accuracy": 0.6779,
+   "F1": 0.6171
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.693,
+   "PR-AUC": 0.5796,
+   "Accuracy": 0.6653,
+   "Balanced accuracy": 0.6432,
+   "F1": 0.5566
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.8051,
+   "PR-AUC": 0.6971,
+   "Accuracy": 0.7229,
+   "Balanced accuracy": 0.7342,
+   "F1": 0.6834
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6939,
+   "PR-AUC": 0.5293,
+   "Accuracy": 0.6674,
+   "Balanced accuracy": 0.6492,
+   "F1": 0.5679
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.8019,
+   "PR-AUC": 0.6692,
+   "Accuracy": 0.7344,
+   "Balanced accuracy": 0.738,
+   "F1": 0.6843
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7043,
+   "PR-AUC": 0.543,
+   "Accuracy": 0.6325,
+   "Balanced accuracy": 0.6325,
+   "F1": 0.5682
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.721,
+   "PR-AUC": 0.6028,
+   "Accuracy": 0.6474,
+   "Balanced accuracy": 0.6498,
+   "F1": 0.5886
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6842,
+   "PR-AUC": 0.5388,
+   "Accuracy": 0.6304,
+   "Balanced accuracy": 0.6303,
+   "F1": 0.5658
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7079,
+   "PR-AUC": 0.5754,
+   "Accuracy": 0.6446,
+   "Balanced accuracy": 0.6493,
+   "F1": 0.5901
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.5178,
+   "PR-AUC": 0.4545,
+   "Accuracy": 0.6177,
+   "Balanced accuracy": 0.5,
+   "F1": 0.0
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6981,
+   "PR-AUC": 0.526,
+   "Accuracy": 0.6424,
+   "Balanced accuracy": 0.6463,
+   "F1": 0.5861
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6437,
+   "PR-AUC": 0.5697,
+   "Accuracy": 0.6269,
+   "Balanced accuracy": 0.6413,
+   "F1": 0.6605
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6312,
+   "PR-AUC": 0.5483,
+   "Accuracy": 0.6254,
+   "Balanced accuracy": 0.6398,
+   "F1": 0.6594
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6168,
+   "PR-AUC": 0.5275,
+   "Accuracy": 0.6091,
+   "Balanced accuracy": 0.6157,
+   "F1": 0.615
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6397,
+   "PR-AUC": 0.539,
+   "Accuracy": 0.6138,
+   "Balanced accuracy": 0.6191,
+   "F1": 0.6143
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.5886,
+   "PR-AUC": 0.4861,
+   "Accuracy": 0.6053,
+   "Balanced accuracy": 0.6152,
+   "F1": 0.6248
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6985,
+   "PR-AUC": 0.6265,
+   "Accuracy": 0.6415,
+   "Balanced accuracy": 0.6456,
+   "F1": 0.6361
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6578,
+   "PR-AUC": 0.564,
+   "Accuracy": 0.6307,
+   "Balanced accuracy": 0.6387,
+   "F1": 0.6412
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.702,
+   "PR-AUC": 0.6092,
+   "Accuracy": 0.6505,
+   "Balanced accuracy": 0.6589,
+   "F1": 0.6613
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7405,
+   "PR-AUC": 0.7074,
+   "Accuracy": 0.6802,
+   "Balanced accuracy": 0.6752,
+   "F1": 0.6379
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7862,
+   "PR-AUC": 0.7763,
+   "Accuracy": 0.7099,
+   "Balanced accuracy": 0.7073,
+   "F1": 0.6802
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.734,
+   "PR-AUC": 0.6918,
+   "Accuracy": 0.6954,
+   "Balanced accuracy": 0.691,
+   "F1": 0.6571
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7854,
+   "PR-AUC": 0.7578,
+   "Accuracy": 0.7247,
+   "Balanced accuracy": 0.7239,
+   "F1": 0.7022
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7353,
+   "PR-AUC": 0.6921,
+   "Accuracy": 0.6802,
+   "Balanced accuracy": 0.6768,
+   "F1": 0.6451
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7571,
+   "PR-AUC": 0.7399,
+   "Accuracy": 0.6825,
+   "Balanced accuracy": 0.681,
+   "F1": 0.6554
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.725,
+   "PR-AUC": 0.6876,
+   "Accuracy": 0.684,
+   "Balanced accuracy": 0.6836,
+   "F1": 0.6612
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7485,
+   "PR-AUC": 0.7231,
+   "Accuracy": 0.6891,
+   "Balanced accuracy": 0.6884,
+   "F1": 0.6656
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7114,
+   "PR-AUC": 0.6708,
+   "Accuracy": 0.6497,
+   "Balanced accuracy": 0.6487,
+   "F1": 0.623
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7431,
+   "PR-AUC": 0.6961,
+   "Accuracy": 0.693,
+   "Balanced accuracy": 0.6935,
+   "F1": 0.674
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7029,
+   "PR-AUC": 0.6441,
+   "Accuracy": 0.6751,
+   "Balanced accuracy": 0.6731,
+   "F1": 0.6454
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7414,
+   "PR-AUC": 0.673,
+   "Accuracy": 0.6928,
+   "Balanced accuracy": 0.6937,
+   "F1": 0.6753
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.7095,
+   "PR-AUC": 0.6586,
+   "Accuracy": 0.6472,
+   "Balanced accuracy": 0.6484,
+   "F1": 0.6303
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7204,
+   "PR-AUC": 0.669,
+   "Accuracy": 0.6497,
+   "Balanced accuracy": 0.6517,
+   "F1": 0.6358
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.6894,
+   "PR-AUC": 0.6266,
+   "Accuracy": 0.6586,
+   "Balanced accuracy": 0.6608,
+   "F1": 0.6456
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.7117,
+   "PR-AUC": 0.6459,
+   "Accuracy": 0.6596,
+   "Balanced accuracy": 0.6608,
+   "F1": 0.6426
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": 0.5475,
+   "PR-AUC": 0.5099,
+   "Accuracy": 0.5977,
+   "Balanced accuracy": 0.5832,
+   "F1": 0.4895
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.6084,
+   "PR-AUC": 0.5372,
+   "Accuracy": 0.5877,
+   "Balanced accuracy": 0.5858,
+   "F1": 0.554
+  }
+ ],
+ "summary_sd": [
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0082,
+   "Balanced accuracy": 0.0032
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0069,
+   "Balanced accuracy": 0.0078
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0026,
+   "Balanced accuracy": 0.0052
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0064,
+   "Balanced accuracy": 0.0071
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0023,
+   "Balanced accuracy": 0.0039
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0033,
+   "Balanced accuracy": 0.0047
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0015,
+   "Balanced accuracy": 0.0041
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0033,
+   "Balanced accuracy": 0.0039
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0026,
+   "Balanced accuracy": 0.0044
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0027,
+   "Balanced accuracy": 0.0039
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0021,
+   "Balanced accuracy": 0.0045
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0032,
+   "Balanced accuracy": 0.0074
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "all 9 sites",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.006,
+   "Balanced accuracy": 0.0075
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0093,
+   "Balanced accuracy": 0.0006
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0075,
+   "Balanced accuracy": 0.0047
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0056,
+   "Balanced accuracy": 0.0056
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0046,
+   "Balanced accuracy": 0.0051
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0016,
+   "Balanced accuracy": 0.0052
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0055,
+   "Balanced accuracy": 0.0083
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0026,
+   "Balanced accuracy": 0.0045
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0041,
+   "Balanced accuracy": 0.0048
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0017,
+   "Balanced accuracy": 0.0038
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "B + site",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0063,
+   "Balanced accuracy": 0.0109
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0022,
+   "Balanced accuracy": 0.0034
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0045,
+   "Balanced accuracy": 0.0086
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Leave-one-site-out",
+   "ROC-AUC": NaN,
+   "Balanced accuracy": NaN
+  },
+  {
+   "Data": "without Pittsburgh & WashU",
+   "Features": "Site only",
+   "Model": "LR",
+   "Scheme": "Mixed-site 5-fold (10 seeds)",
+   "ROC-AUC": 0.0074,
+   "Balanced accuracy": 0.0059
+  }
+ ],
+ "reporting": [
+  {
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Pooled ROC-AUC": 0.6323,
+   "Pooled balanced accuracy": 0.6142,
+   "Pooled accuracy": 0.5871,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.6058,
+   "Per-site ROC-AUC, subject-weighted mean": 0.6378,
+   "Per-site balanced accuracy, site-weighted": 0.5871,
+   "Per-site balanced accuracy, subject-weighted": 0.6109,
+   "Specificity, Pittsburgh": 0.4681,
+   "Specificity, WashU (controls only)": 0.4918
+  },
+  {
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Pooled ROC-AUC": 0.5857,
+   "Pooled balanced accuracy": 0.5863,
+   "Pooled accuracy": 0.5734,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.5785,
+   "Per-site ROC-AUC, subject-weighted mean": 0.6027,
+   "Per-site balanced accuracy, site-weighted": 0.5667,
+   "Per-site balanced accuracy, subject-weighted": 0.5877,
+   "Specificity, Pittsburgh": 0.5638,
+   "Specificity, WashU (controls only)": 0.4918
+  },
+  {
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Pooled ROC-AUC": 0.7043,
+   "Pooled balanced accuracy": 0.6325,
+   "Pooled accuracy": 0.6325,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.7133,
+   "Per-site ROC-AUC, subject-weighted mean": 0.7131,
+   "Per-site balanced accuracy, site-weighted": 0.6188,
+   "Per-site balanced accuracy, subject-weighted": 0.6262,
+   "Specificity, Pittsburgh": 0.5851,
+   "Specificity, WashU (controls only)": 0.6721
+  },
+  {
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Pooled ROC-AUC": 0.6842,
+   "Pooled balanced accuracy": 0.6303,
+   "Pooled accuracy": 0.6304,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.6881,
+   "Per-site ROC-AUC, subject-weighted mean": 0.6948,
+   "Per-site balanced accuracy, site-weighted": 0.6292,
+   "Per-site balanced accuracy, subject-weighted": 0.6423,
+   "Specificity, Pittsburgh": 0.5213,
+   "Specificity, WashU (controls only)": 0.6393
+  },
+  {
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Pooled ROC-AUC": 0.7421,
+   "Pooled balanced accuracy": 0.6721,
+   "Pooled accuracy": 0.68,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.7818,
+   "Per-site ROC-AUC, subject-weighted mean": 0.7799,
+   "Per-site balanced accuracy, site-weighted": 0.6903,
+   "Per-site balanced accuracy, subject-weighted": 0.6933,
+   "Specificity, Pittsburgh": 0.6489,
+   "Specificity, WashU (controls only)": 0.7705
+  },
+  {
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Pooled ROC-AUC": 0.7195,
+   "Pooled balanced accuracy": 0.6514,
+   "Pooled accuracy": 0.661,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.7504,
+   "Per-site ROC-AUC, subject-weighted mean": 0.7511,
+   "Per-site balanced accuracy, site-weighted": 0.6523,
+   "Per-site balanced accuracy, subject-weighted": 0.6615,
+   "Specificity, Pittsburgh": 0.5957,
+   "Specificity, WashU (controls only)": 0.7049
+  },
+  {
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Pooled ROC-AUC": 0.628,
+   "Pooled balanced accuracy": 0.5856,
+   "Pooled accuracy": 0.6051,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.6057,
+   "Per-site ROC-AUC, subject-weighted mean": 0.6377,
+   "Per-site balanced accuracy, site-weighted": 0.5224,
+   "Per-site balanced accuracy, subject-weighted": 0.5613,
+   "Specificity, Pittsburgh": 0.8723,
+   "Specificity, WashU (controls only)": 0.4918
+  },
+  {
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Pooled ROC-AUC": 0.6312,
+   "Pooled balanced accuracy": 0.6045,
+   "Pooled accuracy": 0.6051,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.6195,
+   "Per-site ROC-AUC, subject-weighted mean": 0.6345,
+   "Per-site balanced accuracy, site-weighted": 0.5812,
+   "Per-site balanced accuracy, subject-weighted": 0.5991,
+   "Specificity, Pittsburgh": 0.5319,
+   "Specificity, WashU (controls only)": 0.5246
+  },
+  {
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "LR",
+   "Pooled ROC-AUC": 0.7157,
+   "Pooled balanced accuracy": 0.6554,
+   "Pooled accuracy": 0.6959,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.7849,
+   "Per-site ROC-AUC, subject-weighted mean": 0.7832,
+   "Per-site balanced accuracy, site-weighted": 0.6677,
+   "Per-site balanced accuracy, subject-weighted": 0.6868,
+   "Specificity, Pittsburgh": 0.7553,
+   "Specificity, WashU (controls only)": 0.8525
+  },
+  {
+   "Features": "Age + sex + site + FIQ + medication",
+   "Model": "RF",
+   "Pooled ROC-AUC": 0.7234,
+   "Pooled balanced accuracy": 0.6674,
+   "Pooled accuracy": 0.6853,
+   "Per-site ROC-AUC, site-weighted mean (8 sites with both classes)": 0.758,
+   "Per-site ROC-AUC, subject-weighted mean": 0.7545,
+   "Per-site balanced accuracy, site-weighted": 0.681,
+   "Per-site balanced accuracy, subject-weighted": 0.6851,
+   "Specificity, Pittsburgh": 0.6383,
+   "Specificity, WashU (controls only)": 0.7869
+  }
+ ],
+ "per_site_B": [
+  {
+   "Site": "KKI",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.5449,
+   "PR-AUC": 0.3696,
+   "Accuracy": 0.4362,
+   "Balanced accuracy": 0.4757,
+   "Sensitivity": 0.56,
+   "Specificity": 0.3913,
+   "F1": 0.3457,
+   "Brier": 0.2595,
+   "n": 94,
+   "ADHD rate": 0.266
+  },
+  {
+   "Site": "NYU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.6883,
+   "PR-AUC": 0.7521,
+   "Accuracy": 0.6198,
+   "Balanced accuracy": 0.6127,
+   "Sensitivity": 0.6579,
+   "Specificity": 0.5676,
+   "F1": 0.6667,
+   "Brier": 0.2244,
+   "n": 263,
+   "ADHD rate": 0.5779
+  },
+  {
+   "Site": "NeuroIMAGE",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.7568,
+   "PR-AUC": 0.7699,
+   "Accuracy": 0.6301,
+   "Balanced accuracy": 0.6258,
+   "Sensitivity": 0.3056,
+   "Specificity": 0.9459,
+   "F1": 0.449,
+   "Brier": 0.2189,
+   "n": 73,
+   "ADHD rate": 0.4932
+  },
+  {
+   "Site": "OHSU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.7012,
+   "PR-AUC": 0.6318,
+   "Accuracy": 0.6814,
+   "Balanced accuracy": 0.6756,
+   "Sensitivity": 0.6512,
+   "Specificity": 0.7,
+   "F1": 0.6087,
+   "Brier": 0.2171,
+   "n": 113,
+   "ADHD rate": 0.3805
+  },
+  {
+   "Site": "Peking_1",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.8714,
+   "PR-AUC": 0.746,
+   "Accuracy": 0.7941,
+   "Balanced accuracy": 0.7841,
+   "Sensitivity": 0.75,
+   "Specificity": 0.8182,
+   "F1": 0.72,
+   "Brier": 0.1673,
+   "n": 136,
+   "ADHD rate": 0.3529
+  },
+  {
+   "Site": "Peking_2",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.6696,
+   "PR-AUC": 0.7006,
+   "Accuracy": 0.6119,
+   "Balanced accuracy": 0.6125,
+   "Sensitivity": 0.6,
+   "Specificity": 0.625,
+   "F1": 0.6176,
+   "Brier": 0.2299,
+   "n": 67,
+   "ADHD rate": 0.5224
+  },
+  {
+   "Site": "Peking_3",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.7643,
+   "PR-AUC": 0.6459,
+   "Accuracy": 0.5952,
+   "Balanced accuracy": 0.6213,
+   "Sensitivity": 0.8947,
+   "Specificity": 0.3478,
+   "F1": 0.6667,
+   "Brier": 0.2317,
+   "n": 42,
+   "ADHD rate": 0.4524
+  },
+  {
+   "Site": "Pittsburgh",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": 0.7101,
+   "PR-AUC": 0.0856,
+   "Accuracy": 0.5816,
+   "Balanced accuracy": 0.5426,
+   "Sensitivity": 0.5,
+   "Specificity": 0.5851,
+   "F1": 0.0889,
+   "Brier": 0.2271,
+   "n": 98,
+   "ADHD rate": 0.0408
+  },
+  {
+   "Site": "WashU",
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "ROC-AUC": NaN,
+   "PR-AUC": NaN,
+   "Accuracy": 0.6721,
+   "Balanced accuracy": NaN,
+   "Sensitivity": NaN,
+   "Specificity": 0.6721,
+   "F1": 0.0,
+   "Brier": 0.2136,
+   "n": 61,
+   "ADHD rate": 0.0
+  }
+ ],
+ "permutation": [
+  {
+   "Features": "Age + sex",
+   "LOSO ROC-AUC (LR, C = 1)": 0.6301,
+   "Null mean": 0.4923,
+   "Null 95th percentile": 0.5314,
+   "Permutation p": 0.001
+  },
+  {
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "LOSO ROC-AUC (LR, C = 1)": 0.7041,
+   "Null mean": 0.4937,
+   "Null 95th percentile": 0.535,
+   "Permutation p": 0.001
+  },
+  {
+   "Features": "B + medication (label-adjacent)",
+   "LOSO ROC-AUC (LR, C = 1)": 0.7353,
+   "Null mean": 0.4936,
+   "Null 95th percentile": 0.5344,
+   "Permutation p": 0.001
+  }
+ ],
+ "gaps": [
+  {
+   "Features": "Age + sex",
+   "Model": "LR",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.6479,
+   "SD": 0.0082,
+   "LOSO ROC-AUC": 0.6323,
+   "Gap (seed 0 \u2212 LOSO)": 0.0156,
+   "95% CI low": -0.0033,
+   "95% CI high": 0.035,
+   "Paired permutation p": 0.1159,
+   "Gap / SD of seeds": 1.8939,
+   "d_z across 8 sites": -0.2782
+  },
+  {
+   "Features": "Age + sex",
+   "Model": "RF",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.6243,
+   "SD": 0.0069,
+   "LOSO ROC-AUC": 0.5857,
+   "Gap (seed 0 \u2212 LOSO)": 0.0399,
+   "95% CI low": 0.0196,
+   "95% CI high": 0.0596,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 5.6246,
+   "d_z across 8 sites": -0.0637
+  },
+  {
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "LR",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.721,
+   "SD": 0.0021,
+   "LOSO ROC-AUC": 0.7043,
+   "Gap (seed 0 \u2212 LOSO)": 0.0198,
+   "95% CI low": 0.0104,
+   "95% CI high": 0.0294,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 7.8394,
+   "d_z across 8 sites": 0.3813
+  },
+  {
+   "Features": "Phenotype B (age, sex, handedness, FIQ)",
+   "Model": "RF",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.7079,
+   "SD": 0.0032,
+   "LOSO ROC-AUC": 0.6842,
+   "Gap (seed 0 \u2212 LOSO)": 0.0268,
+   "95% CI low": 0.0179,
+   "95% CI high": 0.0361,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 7.4762,
+   "d_z across 8 sites": 0.0158
+  },
+  {
+   "Features": "B + medication (label-adjacent)",
+   "Model": "LR",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.7642,
+   "SD": 0.0015,
+   "LOSO ROC-AUC": 0.7421,
+   "Gap (seed 0 \u2212 LOSO)": 0.0206,
+   "95% CI low": 0.0119,
+   "95% CI high": 0.0289,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 14.4977,
+   "d_z across 8 sites": 0.1109
+  },
+  {
+   "Features": "B + medication (label-adjacent)",
+   "Model": "RF",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.7523,
+   "SD": 0.0033,
+   "LOSO ROC-AUC": 0.7195,
+   "Gap (seed 0 \u2212 LOSO)": 0.0379,
+   "95% CI low": 0.0264,
+   "95% CI high": 0.05,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 9.8042,
+   "d_z across 8 sites": 0.1092
+  },
+  {
+   "Features": "B + site",
+   "Model": "LR",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.8051,
+   "SD": 0.0026,
+   "LOSO ROC-AUC": 0.693,
+   "Gap (seed 0 \u2212 LOSO)": 0.1149,
+   "95% CI low": 0.0887,
+   "95% CI high": 0.1417,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 42.8951,
+   "d_z across 8 sites": -0.6201
+  },
+  {
+   "Features": "B + site",
+   "Model": "RF",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.8019,
+   "SD": 0.0027,
+   "LOSO ROC-AUC": 0.6939,
+   "Gap (seed 0 \u2212 LOSO)": 0.1075,
+   "95% CI low": 0.0803,
+   "95% CI high": 0.1338,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 39.6242,
+   "d_z across 8 sites": -0.6722
+  },
+  {
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "LR",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.7727,
+   "SD": 0.0026,
+   "LOSO ROC-AUC": 0.628,
+   "Gap (seed 0 \u2212 LOSO)": 0.1472,
+   "95% CI low": 0.1194,
+   "95% CI high": 0.1757,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 56.3088,
+   "d_z across 8 sites": -1.377
+  },
+  {
+   "Features": "Age + sex + site (confound-only)",
+   "Model": "RF",
+   "Mixed-site ROC-AUC (10 seeds) mean": 0.7604,
+   "SD": 0.0064,
+   "LOSO ROC-AUC": 0.6312,
+   "Gap (seed 0 \u2212 LOSO)": 0.12,
+   "95% CI low": 0.0889,
+   "95% CI high": 0.1505,
+   "Paired permutation p": 0.0005,
+   "Gap / SD of seeds": 20.3476,
+   "d_z across 8 sites": -0.8062
+  }
+ ],
+ "audit": [
+  {
+   "Label": "site (9 classes)",
+   "Inputs": "age only",
+   "Accuracy": 0.3189,
+   "Majority-class accuracy": 0.2777,
+   "Balanced accuracy": 0.2617,
+   "Chance balanced accuracy": 0.1111,
+   "Cohen's \u03ba": 0.1819,
+   "Above chance, scaled (0 = chance, 1 = perfect)": 0.1694
+  },
+  {
+   "Label": "site (9 classes)",
+   "Inputs": "sex + handedness + FIQ (no age)",
+   "Accuracy": 0.2893,
+   "Majority-class accuracy": 0.2777,
+   "Balanced accuracy": 0.2272,
+   "Chance balanced accuracy": 0.1111,
+   "Cohen's \u03ba": 0.1331,
+   "Above chance, scaled (0 = chance, 1 = perfect)": 0.1306
+  },
+  {
+   "Label": "site (9 classes)",
+   "Inputs": "phenotype B (age, sex, handedness, FIQ)",
+   "Accuracy": 0.3601,
+   "Majority-class accuracy": 0.2777,
+   "Balanced accuracy": 0.3141,
+   "Chance balanced accuracy": 0.1111,
+   "Cohen's \u03ba": 0.2266,
+   "Above chance, scaled (0 = chance, 1 = perfect)": 0.2284
+  },
+  {
+   "Label": "site (9 classes)",
+   "Inputs": "B + medication",
+   "Accuracy": 0.3664,
+   "Majority-class accuracy": 0.2777,
+   "Balanced accuracy": 0.3214,
+   "Chance balanced accuracy": 0.1111,
+   "Cohen's \u03ba": 0.2324,
+   "Above chance, scaled (0 = chance, 1 = perfect)": 0.2366
+  },
+  {
+   "Label": "diagnosis (2 classes)",
+   "Inputs": "phenotype B (age, sex, handedness, FIQ)",
+   "Accuracy": 0.622,
+   "Majority-class accuracy": 0.6177,
+   "Balanced accuracy": 0.6208,
+   "Chance balanced accuracy": 0.5,
+   "Cohen's \u03ba": 0.2319,
+   "Above chance, scaled (0 = chance, 1 = perfect)": 0.2417
+  }
+ ],
+ "audit_perm": {
+  "Balanced accuracy (real site labels)": 0.3136,
+  "Null mean": 0.1113,
+  "Null max": 0.1397,
+  "Permutation p": 0.002,
+  "Permutations": 500
+ },
+ "confounds": [
+  {
+   "Variable": "age",
+   "By diagnosis": "Cohen's d = -0.18",
+   "Within sites (mean d)": "-0.06",
+   "By site": "\u03b7\u00b2 = 0.46"
+  },
+  {
+   "Variable": "fiq",
+   "By diagnosis": "Cohen's d = -0.53",
+   "Within sites (mean d)": "-0.56",
+   "By site": "\u03b7\u00b2 = 0.07"
+  },
+  {
+   "Variable": "sex_male",
+   "By diagnosis": "Cram\u00e9r's V = 0.27",
+   "Within sites (mean d)": "\u2014",
+   "By site": "Cram\u00e9r's V = 0.30"
+  },
+  {
+   "Variable": "right_handed",
+   "By diagnosis": "Cram\u00e9r's V = 0.00",
+   "Within sites (mean d)": "\u2014",
+   "By site": "Cram\u00e9r's V = 0.20"
+  }
+ ],
+ "failure": [
+  {
+   "site": "KKI",
+   "subjects": 94,
+   "adhd_rate": 0.266,
+   "age_mean": 10.2219,
+   "male_rate": 0.5957,
+   "right_handed": 0.9032,
+   "fiq_mean": 110.3548,
+   "fiq_missing": 0.0106,
+   "med_missing": 0.117,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.5449,
+   "Mean predicted P(ADHD)": 0.5114,
+   "Observed / expected": 0.5201,
+   "Training-sites ADHD rate": 0.3951,
+   "Within-site sex contrast possible": true
+  },
+  {
+   "site": "NYU",
+   "subjects": 263,
+   "adhd_rate": 0.5779,
+   "age_mean": 11.4522,
+   "male_rate": 0.6603,
+   "right_handed": 0.9766,
+   "fiq_mean": 107.7888,
+   "fiq_missing": 0.0456,
+   "med_missing": 0.3916,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.6883,
+   "Mean predicted P(ADHD)": 0.5168,
+   "Observed / expected": 1.1184,
+   "Training-sites ADHD rate": 0.307,
+   "Within-site sex contrast possible": true
+  },
+  {
+   "site": "NeuroIMAGE",
+   "subjects": 73,
+   "adhd_rate": 0.4932,
+   "age_mean": 17.6351,
+   "male_rate": 0.589,
+   "right_handed": 0.8857,
+   "fiq_mean": 97.25,
+   "fiq_missing": 0.6712,
+   "med_missing": 1.0,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.7568,
+   "Mean predicted P(ADHD)": 0.3982,
+   "Observed / expected": 1.2385,
+   "Training-sites ADHD rate": 0.373,
+   "Within-site sex contrast possible": true
+  },
+  {
+   "site": "OHSU",
+   "subjects": 113,
+   "adhd_rate": 0.3805,
+   "age_mean": 9.104,
+   "male_rate": 0.531,
+   "right_handed": 1.0,
+   "fiq_mean": 113.7858,
+   "fiq_missing": 0.0,
+   "med_missing": 0.4071,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.7012,
+   "Mean predicted P(ADHD)": 0.4759,
+   "Observed / expected": 0.7995,
+   "Training-sites ADHD rate": 0.3825,
+   "Within-site sex contrast possible": true
+  },
+  {
+   "site": "Peking_1",
+   "subjects": 136,
+   "adhd_rate": 0.3529,
+   "age_mean": 11.0177,
+   "male_rate": 0.5,
+   "right_handed": 0.9853,
+   "fiq_mean": 112.8015,
+   "fiq_missing": 0.0,
+   "med_missing": 0.0,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.8714,
+   "Mean predicted P(ADHD)": 0.4508,
+   "Observed / expected": 0.7829,
+   "Training-sites ADHD rate": 0.3872,
+   "Within-site sex contrast possible": true
+  },
+  {
+   "site": "Peking_2",
+   "subjects": 67,
+   "adhd_rate": 0.5224,
+   "age_mean": 12.1237,
+   "male_rate": 0.9851,
+   "right_handed": 0.9701,
+   "fiq_mean": 116.1818,
+   "fiq_missing": 0.0149,
+   "med_missing": 0.0,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.6696,
+   "Mean predicted P(ADHD)": 0.5046,
+   "Observed / expected": 1.0352,
+   "Training-sites ADHD rate": 0.3716,
+   "Within-site sex contrast possible": false
+  },
+  {
+   "site": "Peking_3",
+   "subjects": 42,
+   "adhd_rate": 0.4524,
+   "age_mean": 13.2419,
+   "male_rate": 1.0,
+   "right_handed": 1.0,
+   "fiq_mean": 108.619,
+   "fiq_missing": 0.0,
+   "med_missing": 0.0,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.7643,
+   "Mean predicted P(ADHD)": 0.6004,
+   "Observed / expected": 0.7534,
+   "Training-sites ADHD rate": 0.379,
+   "Within-site sex contrast possible": false
+  },
+  {
+   "site": "Pittsburgh",
+   "subjects": 98,
+   "adhd_rate": 0.0408,
+   "age_mean": 15.0802,
+   "male_rate": 0.5408,
+   "right_handed": 0.9592,
+   "fiq_mean": 109.551,
+   "fiq_missing": 0.0,
+   "med_missing": 0.9082,
+   "LOSO ROC-AUC (phenotype B, LR)": 0.7101,
+   "Mean predicted P(ADHD)": 0.4402,
+   "Observed / expected": 0.0927,
+   "Training-sites ADHD rate": 0.4217,
+   "Within-site sex contrast possible": true
+  },
+  {
+   "site": "WashU",
+   "subjects": 61,
+   "adhd_rate": 0.0,
+   "age_mean": 11.4651,
+   "male_rate": 0.541,
+   "right_handed": 1.0,
+   "fiq_mean": 116.1148,
+   "fiq_missing": 0.0,
+   "med_missing": 1.0,
+   "LOSO ROC-AUC (phenotype B, LR)": NaN,
+   "Mean predicted P(ADHD)": 0.4201,
+   "Observed / expected": 0.0,
+   "Training-sites ADHD rate": 0.4086,
+   "Within-site sex contrast possible": true
+  }
+ ],
+ "label_shift_rho": 0.8571428571428572,
+ "label_shift_p": 0.006530017254715293,
+ "label_corr": [
+  {
+   "Correction": "none",
+   "Pooled ROC-AUC": 0.7043,
+   "Accuracy": 0.6325,
+   "Balanced accuracy": 0.6325,
+   "Brier": 0.2187,
+   "Mean |log O/E| (8 sites)": 0.518,
+   "WashU specificity": 0.6721,
+   "Pittsburgh specificity": 0.5851
+  },
+  {
+   "Correction": "EM (label-free)",
+   "Pooled ROC-AUC": 0.6789,
+   "Accuracy": 0.6188,
+   "Balanced accuracy": 0.6304,
+   "Brier": 0.2737,
+   "Mean |log O/E| (8 sites)": 2.4222,
+   "WashU specificity": 1.0,
+   "Pittsburgh specificity": 0.9894
+  },
+  {
+   "Correction": "oracle (true site rate)",
+   "Pooled ROC-AUC": 0.8006,
+   "Accuracy": 0.7149,
+   "Balanced accuracy": 0.6908,
+   "Brier": 0.1761,
+   "Mean |log O/E| (8 sites)": 0.0878,
+   "WashU specificity": 1.0,
+   "Pittsburgh specificity": 1.0
+  }
+ ],
+ "em": [
+  {
+   "index": "KKI",
+   "true ADHD rate": 0.266,
+   "EM estimate": 0.7301
+  },
+  {
+   "index": "NYU",
+   "true ADHD rate": 0.5779,
+   "EM estimate": 0.8621
+  },
+  {
+   "index": "NeuroIMAGE",
+   "true ADHD rate": 0.4932,
+   "EM estimate": 0.0
+  },
+  {
+   "index": "OHSU",
+   "true ADHD rate": 0.3805,
+   "EM estimate": 0.3412
+  },
+  {
+   "index": "Peking_1",
+   "true ADHD rate": 0.3529,
+   "EM estimate": 0.1078
+  },
+  {
+   "index": "Peking_2",
+   "true ADHD rate": 0.5224,
+   "EM estimate": 0.648
+  },
+  {
+   "index": "Peking_3",
+   "true ADHD rate": 0.4524,
+   "EM estimate": 1.0
+  },
+  {
+   "index": "Pittsburgh",
+   "true ADHD rate": 0.0408,
+   "EM estimate": 0.1291
+  },
+  {
+   "index": "WashU",
+   "true ADHD rate": 0.0,
+   "EM estimate": 0.0273
+  }
+ ],
+ "prev_vs_new": [
+  {
+   "Analysis": "Phenotypic LR (age, sex, handedness, IQ, medication)",
+   "Presentation 5: mixed": 0.774,
+   "Presentation 5: LOSO": 0.739,
+   "Now: mixed (10-seed mean)": 0.7642,
+   "Now: LOSO (pooled)": 0.7421
+  },
+  {
+   "Analysis": "Phenotypic LR without medication (phenotype B)",
+   "Presentation 5: mixed": NaN,
+   "Presentation 5: LOSO": NaN,
+   "Now: mixed (10-seed mean)": 0.721,
+   "Now: LOSO (pooled)": 0.7043
+  },
+  {
+   "Analysis": "Phenotypic LR + site (age, sex, site, FIQ, medication)",
+   "Presentation 5: mixed": 0.839,
+   "Presentation 5: LOSO": 0.741,
+   "Now: mixed (10-seed mean)": 0.839,
+   "Now: LOSO (pooled)": 0.7157
+  },
+  {
+   "Analysis": "Phenotype B + site (no medication)",
+   "Presentation 5: mixed": NaN,
+   "Presentation 5: LOSO": NaN,
+   "Now: mixed (10-seed mean)": 0.8051,
+   "Now: LOSO (pooled)": 0.693
+  },
+  {
+   "Analysis": "Random forest (phenotype + medication)",
+   "Presentation 5: mixed": 0.776,
+   "Presentation 5: LOSO": 0.717,
+   "Now: mixed (10-seed mean)": 0.7523,
+   "Now: LOSO (pooled)": 0.7195
+  }
+ ],
+ "med_by_dx": {
+  "ADHD": {
+   "missing": 145,
+   "naive": 140,
+   "not naive": 77
+  },
+  "control": {
+   "missing": 238,
+   "naive": 338,
+   "not naive": 9
+  }
+ },
+ "missing": [
+  {
+   "variable": "age",
+   "% missing": 0.0,
+   "Cram\u00e9r's V (missing x site)": NaN,
+   "p": 1.0
+  },
+  {
+   "variable": "sex_male",
+   "% missing": 0.1056,
+   "Cram\u00e9r's V (missing x site)": 0.0524,
+   "p": 0.9567
+  },
+  {
+   "variable": "right_handed",
+   "% missing": 1.1616,
+   "Cram\u00e9r's V (missing x site)": 0.1331,
+   "p": 0.0327
+  },
+  {
+   "variable": "fiq",
+   "% missing": 6.6526,
+   "Cram\u00e9r's V (missing x site)": 0.7055,
+   "p": 0.0
+  },
+  {
+   "variable": "med_not_naive",
+   "% missing": 40.4435,
+   "Cram\u00e9r's V (missing x site)": 0.7262,
+   "p": 0.0
+  }
+ ]
+}

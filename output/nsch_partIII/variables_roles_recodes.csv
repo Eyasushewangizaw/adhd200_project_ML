@@ -1,0 +1,125 @@
+Variable,Description,Tier,Role,In E1,In set N,Label-adjacent,Recode,% missing
+sc_age_years,Age of Selected Child - In Years,T0 fixed/birth,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+sc_sex,Sex of Selected Child,T0 fixed/birth,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+birthwt,Birth Weight Status,T0 fixed/birth,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,4.15
+k2q05,Born 3 or More Weeks Before Due Date,T0 fixed/birth,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.07
+agepos4,Birth Order of Selected Children in Household,T0 fixed/birth,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+family_r,Family Structure,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.62
+totkids_r,Number of Children in Household,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+a1_grade,Adult 1 - Highest Completed Year of School,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+a1_employed_r,Adult 1 - Current Employment Status,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.69
+a1_menthealth,Adult 1 - Mental or Emotional Health,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.21
+fpl_i1,"Family Poverty Ratio, First Implicate",T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+foodsit,Food Situation In Household - Past 12 Months,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.37
+ace1,Hard to Cover Basics Like Food or Housing,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.72
+ace3,Child Experienced - Parent or Guardian Divorced,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.52
+ace8,Child Experienced - Lived with Mentally Ill,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.92
+birthwt_l,Birth Weight is Low (<2500g),,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,4.15
+birthwt_vl,Birth Weight is Very Low (<1500g),,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,4.15
+k2q36a,Developmental Delay,T4 other diagnosis (ever),input – early developmental diagnosis (in E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.41
+k2q37a,Speech Disorder,T4 other diagnosis (ever),input – early developmental diagnosis (in E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.33
+k2q60a,Intellectual Disability,T4 other diagnosis (ever),input – early developmental diagnosis (in E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.37
+k2q61a,Cerebral Palsy,,input – early developmental diagnosis (in E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.79
+downsyn,Down Syndrome,,input – early developmental diagnosis (in E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.34
+fasd,Fetal Alcohol Spectrum Disorder (FASD),,input – early developmental diagnosis (in E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.3
+ace4,Child Experienced - Parent or Guardian Died,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.65
+ace5,Child Experienced - Parent or Guardian Time in Jail,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.79
+ace6,"Child Experienced - Adults Slap, Hit, Kick, Punch Others",T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.88
+ace7,Child Experienced - Victim of Violence,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.83
+ace9,Child Experienced - Lived with Person with Alcohol/Drug Problem,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.91
+ace10,Child Experienced - Treated Unfairly Because of Race,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.94
+ace11,Child Experienced - Treated Unfairly Because of Health Condition,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.66
+a1_physhealth,Adult 1 - Physical Health,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.21
+a1_marital,Adult 1 - Marital Status,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.29
+a1_relation,Adult 1 - How Related to Child,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.5
+a2_relation,Adult 2 - How Related to Child,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.3
+k11q60,Cash Assistance from Government - Past 12 Months,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.44
+k11q61,Food Stamps - Past 12 Months,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.57
+k11q62,Free or Reduced Cost Meals - Past 12 Months,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.53
+k11q43r,How Many Times Moved to New Address,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.93
+missmortgage,Not Able to Pay Mortgage or Rent,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.33
+everhomeless,Homeless or Lived in Shelter,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.57
+homeevic,Worried about Being Evicted,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.19
+k10q11,Neighborhood - Sidewalks or Walking Paths,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.38
+k10q12,Neighborhood - Park or Playground,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.61
+k10q13,Neighborhood - Recreation Center,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.63
+k10q14,Neighborhood - Library or Bookmobile,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.63
+k10q20,Neighborhood - Litter or Garbage,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.57
+k10q22,Neighborhood - Poorly Kept or Rundown Housing,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.59
+k10q23,Neighborhood - Vandalism,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.49
+k10q30,People In Neighborhood Help Each Other Out,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.84
+k10q31,Watch Out for Other's Children,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.99
+k10q40_r,Child is Safe In Neighborhood,T1 family background,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.84
+k9q40,Anyone in Household Use Cigarettes,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.91
+bedtime,How Often - Go to Bed at Same Time,T2 child lifestyle now,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.21
+hoursleep,Past Week - How Many Hours of Sleep Average,T2 child lifestyle now,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.21
+screentime,"How Much Time Spent with TV, Cellphone, Computer",T2 child lifestyle now,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.53
+physactiv,"Exercise, Play Sport, or Physical Activity for 60 Minutes",T2 child lifestyle now,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.24
+k8q11,How Many Days - Family Eat Meal Together,T2 child lifestyle now,input – early signal (E1),True,True,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.76
+k7q30,Sports Team or Sports Lessons - Past 12 Months,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.33
+k7q31,Clubs or Organizations - Past 12 Months,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.8
+k7q32,Organized Activities or Lessons - Past 12 Months,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.9
+k7q33,How Often Attend Events or Activities,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.28
+k8q21,Share Ideas or Talk About Things That Matter,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.78
+k8q30,How Well Handling Demands of Raising Children,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.52
+k8q31,How Often Have You Felt - Child Hard to Care For,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.81
+k8q32,How Often Have You Felt - Child Really Bothers You,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.87
+k8q34,How Often Have You Felt - Angry with Child,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.99
+k8q35,Someone to Turn To for Emotional Support,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,2.06
+k9q96,Other Adult Child Can Rely On For Advice,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.26
+hopeful,Facing Problems - How Often Stay Hopeful,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.62
+strengths,Facing Problems - How Often Draw on Strengths,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.78
+wktosolve,Facing Problems - How Often Work Together,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.76
+talkabout,Facing Problems - How Often Talk Together,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.61
+goforhelp,Know Where to Go For Help,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,3.06
+k2q01,General Health,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.27
+k2q01_d,Teeth Description,,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.19
+bmiclass,"Body Mass Index, Percentile",,input – early signal (E1),True,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,4.28
+bullied_r,"Bullied, Picked On, or Excluded by Others",T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.41
+bully,"Bullies Others, Picks on Them, or Excludes Them",T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.38
+concussion,Concussion/Brain Injury,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.26
+grades,Grades Received in School,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.38
+k2q30a,Learning Disability,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.38
+k2q32a,Depression,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.52
+k2q33a,Anxiety,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.59
+k2q34a,Behavior Problems,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.15
+k2q35a,Autism ASD,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.41
+k2q38a,Tourette Syndrome,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.6
+k2q42a,Epilepsy,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.71
+k7q04r_r,Times School Contacted Household About Problems,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.74
+k7q70_r,Argues Too Much,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.38
+k7q83_r,Does All Required Homework,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.49
+k7q84_r,Works to Finish Tasks Started,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.37
+k7q85_r,Stays Calm and In Control When Challenged,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.36
+makefriend,Difficulty Making or Keeping Friends,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.31
+repeated,Child Repeated Any Grades,T3 behavior/school now,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,1.79
+k2q33b,Anxiety Currently,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),1.03
+k2q33c,Anxiety Severity Description,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),2.84
+k2q30b,Learning Disability Currently,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),0.47
+k2q30c,Learning Disability Severity Description,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),1.17
+k2q32b,Depression Currently,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),0.63
+k2q32c,Depression Severity Description,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),2.35
+k2q35b,Autism ASD Currently,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),0.43
+k2q35c,Autism ASD Severity Description,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),0.7
+k2q34b,Behavior Problems Currently,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),0.27
+k2q34c,Behavior Problems Severity Description,T4 other diagnosis (ever),input – label-adjacent (set N only),False,True,True,0 = never had the condition (recoded from the skip pattern),2.46
+n_other_dx,count of 8 other diagnoses (engineered),T4 summary of T3/T4 answers,input – label-adjacent (set N only),False,True,True,count of 8 other diagnoses (engineered),0.0
+behavior_score,sum of 4 behavior items (engineered),T4 summary of T3/T4 answers,input – label-adjacent (set N only),False,True,True,sum of 4 behavior items (engineered),2.11
+school_problems,count of 3 school problems (engineered),T4 summary of T3/T4 answers,input – label-adjacent (set N only),False,True,True,count of 3 school problems (engineered),0.0
+memorycond,"Serious Difficulty Concentrating, Remembering, or Making Decisions",T3 current functioning,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.75
+hcability,Health Affected Ability - How Often,T3 current functioning,input – label-adjacent (set N only),False,True,True,NSCH missing codes (.m/.n/.l/.d) -> missing,0.48
+k2q31b,ADD/ADHD Currently,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,83.3
+k2q31c,ADD/ADHD Severity Description,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,84.27
+k2q31d,ADD/ADHD - Medication Currently,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,83.18
+addtreat,ADD/ADHD - Behavioral Treatment,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,83.16
+k4q23,Emotions Concentration Behavior Medication,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,1.57
+k4q22_r,Mental Health Professional Treatment,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.47
+sc_k2q22,SC Needs Treatment for Emotion Develop Behave,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.07
+sc_cshcn,Special Health Care Needs Status of Selected Child,,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+k6q15,Special Education Plan,T5 service after diagnosis,excluded – diagnosis/treatment/service item (leakage),False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.4
+sc_race_r,"Race of Selected Child, Detailed",,audit only – never a model input,False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+sc_hispanic_r,"Hispanic Origin of Selected Child, Recode",,audit only – never a model input,False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.0
+currins,Health Insurance Coverage - Currently Covered,,audit only – never a model input,False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,0.68
+a1_born,Adult 1 - Where Born,,audit only – never a model input,False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,
+house_gen,Parental Nativity,,audit only – never a model input,False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,
+hhlanguage,Primary Household Language,,audit only – never a model input,False,False,False,NSCH missing codes (.m/.n/.l/.d) -> missing,

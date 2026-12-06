@@ -1,0 +1,6 @@
+.DS_Store
+.ipynb_checkpoints/
+backup/
+# NSCH raw survey files (public, download from census.gov) and the combined copy built from them
+data/NSCH 2023–2025/
+output/nsch/NSCH_2023_2025_Combined.csv

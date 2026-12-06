@@ -1,0 +1,6 @@
+Analysis,Presentation 5: mixed,Presentation 5: LOSO,Now: mixed (10-seed mean),Now: LOSO (pooled)
+"Phenotypic LR (age, sex, handedness, IQ, medication)",0.774,0.739,0.7641656041932284,0.7420621428908721
+Phenotypic LR without medication (phenotype B),,,0.7210187939745951,0.7043325305756245
+"Phenotypic LR + site (age, sex, site, FIQ, medication)",0.839,0.741,0.8390458988525287,0.7156608584785381
+Phenotype B + site (no medication),,,0.8051076639750672,0.6930089247768806
+Random forest (phenotype + medication),0.776,0.717,0.7522892761014307,0.7195377060017945

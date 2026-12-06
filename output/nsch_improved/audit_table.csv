@@ -1,0 +1,13 @@
+Issue,Status,Evidence,Likely impact,Correction here
+Data loading and year harmonization,OK,All 3 Topical files load; every feature has identical codes in 2023–2025; ≤ ~5 % missing (Section 2).,None,Keep; add the year check table
+Target encoding,OK,"k2q31a: 1 = Yes → 1, 2 = No → 0; ~1,100 children with no valid answer excluded.",None,Keep
+Preprocessing inside folds,OK,"Imputation, one-hot encoding and scaling live inside a Pipeline.",None,Keep
+Default threshold + class_weight='balanced',Confirmed,"Flags 27.2 % of children vs 16.9 % prevalence; 15,214 false vs 12,886 true positives (Section 5).",Main direct cause of low precision,Choose the threshold on validation data (Section 6)
+Threshold chosen without validation,Confirmed,Default 0 (SVM) / 0.5 cut-off was never compared with alternatives.,Operating point not optimized for precision/F1,Nested threshold selection
+Hyperparameters reused across protocols,Confirmed (small),"Settings tuned on 40 development states were reused for LOSO/Group K-Fold, where those same states are test states.",Slightly optimistic LOSO/GKF (the grid was tiny and flat),Tune inside every outer fold (nested)
+Model selected on F1 at default threshold,Confirmed,Selection score depends on the arbitrary default threshold.,Can favor models by threshold luck,"Select by PR-AUC (threshold-free), then set the threshold"
+SVM / Ridge scores treated like probabilities,Possible,decision_function values are not probabilities.,Misleading if read as risk,Calibration check (Section 8)
+Features recorded after a diagnosis (T3–T4),Confirmed,"Behavior, school and other-diagnosis items carry almost all signal; T0–T1-only model is far weaker (Section 7).",Model mostly recognizes existing diagnoses,Report a restricted pre-diagnosis set separately; exclude T5
+Services/treatment variables (T5),"OK in original, risk for new features","Special-education plan, medication, mental-health treatment exist because of a diagnosis.",Direct leakage if added,Excluded
+No temporal validation,Confirmed,ADHD rose from 15.9 % (2023) to 17.4 % (2024–25).,Unknown stability over time,Add 2023–24 → 2025 tests
+Unweighted metrics only,Confirmed,Sample ADHD rate 16.9 % vs survey-weighted 14.3 %.,Sample precision ≠ population precision,Report survey-weighted estimates too (Section 10)
