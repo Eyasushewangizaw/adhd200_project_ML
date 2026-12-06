@@ -101,13 +101,12 @@ GitHub repository: https://github.com/Eyasushewangizaw/adhd200_project_ML
 ```
 README.md
 code/
-    Final_ADHD_Cross_State_Generalization.ipynb
-    ADHD200_Pipeline .ipynb
-    phenotypic_baseline.ipynb
-    ADHD_Cross_State_Generalization_Better_Features.ipynb
-    ADHD_Cross_State_Generalization_Research.ipynb
-    ADHD_Cross_State_Generalization_Research 1 (3).ipynb
-    ADHD_Cross_State_Generalization_Research_full_analysis.ipynb
+    Final_NSCH_2023_2025_ADHD_Cross_State_Generalization.ipynb
+    ADHD200_MRI_Connectivity_Pipeline.ipynb
+    ADHD200_Phenotypic_Baseline.ipynb
+    NSCH_2024_2025_ADHD_Full_Analysis.ipynb
+    NSCH_2023_2025_ADHD_Research.ipynb
+    NSCH_2023_2025_ADHD_Better_Features.ipynb
 data_set/
     ADHD200_CC200_TCs_filtfix/
     ADHD200_training_pheno/
@@ -117,22 +116,18 @@ data_set/
     nsch_topical_labels.json
 ```
 
-**Final notebooks**
+**Notebooks**
 
-| Notebook | Dataset | Contents |
-|---|---|---|
-| `Final_ADHD_Cross_State_Generalization.ipynb` | NSCH | Parts I–II: feature sets, threshold tuning and model comparison. Part III: early-signal model, calibration, state differences and comparison with earlier NSCH studies |
-| `ADHD200_Pipeline .ipynb` (note the space before `.ipynb`) | ADHD-200 brain MRI | Connectivity features; mixed-site vs unseen-site testing |
-| `phenotypic_baseline.ipynb` | ADHD-200 phenotypic | Part I: 776-child baseline. Part II: 947 children, site checks, repeated seeds, permutation tests, analysis of model performance |
+`Final_NSCH_2023_2025_ADHD_Cross_State_Generalization.ipynb` is our final notebook and has the main results. The other notebooks are from earlier stages of the project, when we were working with different datasets (ADHD-200 brain MRI, ADHD-200 phenotypic data, and the NSCH 2024–2025 files before the 2023 file was added). We kept them because they show how the project developed and why we changed direction. Each file name includes the dataset it uses.
 
-**Earlier experiments**
-
-| Notebook | Contents |
-|---|---|
-| `ADHD_Cross_State_Generalization_Research.ipynb` | First NSCH notebook: six models, four split methods, SHAP |
-| `ADHD_Cross_State_Generalization_Research 1 (3).ipynb` | Shorter, earlier version of the first NSCH notebook |
-| `ADHD_Cross_State_Generalization_Research_full_analysis.ipynb` | Longer first analysis, written for the 2024–2025 files only. It does not run unchanged on the three-year data, because the 2023 survey does not include the `moves` question |
-| `ADHD_Cross_State_Generalization_Better_Features.ipynb` | Tests whether better features help more than extra tuning. It reads results from `Final_ADHD_Cross_State_Generalization.ipynb`, so run that one first |
+| Order | Notebook | Dataset | Contents |
+|---|---|---|---|
+| Final | `Final_NSCH_2023_2025_ADHD_Cross_State_Generalization.ipynb` | NSCH 2023–2025 | Parts I–II: feature sets, threshold tuning and model comparison. Part III: early-signal model, calibration, state differences and comparison with earlier NSCH studies |
+| 1 | `ADHD200_MRI_Connectivity_Pipeline.ipynb` | ADHD-200 brain MRI | Connectivity features; mixed-site vs unseen-site testing |
+| 2 | `ADHD200_Phenotypic_Baseline.ipynb` | ADHD-200 phenotypic | Part I: 776-child baseline. Part II: 947 children, site checks, repeated seeds, permutation tests, analysis of model performance |
+| 3 | `NSCH_2024_2025_ADHD_Full_Analysis.ipynb` | NSCH 2024–2025 | First, longer NSCH analysis. It was written for the 2024–2025 files only and does not run unchanged on the three-year data, because the 2023 survey does not include the `moves` question |
+| 4 | `NSCH_2023_2025_ADHD_Research.ipynb` | NSCH 2023–2025 | First NSCH baseline: six models, four split methods, SHAP |
+| 5 | `NSCH_2023_2025_ADHD_Better_Features.ipynb` | NSCH 2023–2025 | Tests whether better features help more than extra tuning. It reads results from the final notebook, so run that one first |
 
 ## How to Run
 
