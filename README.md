@@ -63,6 +63,8 @@ If a model does much better on the mixed-site test than on the unseen-site test,
 
 **ADHD-200 phenotypic data.** We use age, sex, handedness, full-scale IQ, medication status and site in several feature sets, with logistic regression and random forest. We repeat the mixed-site test with 10 random seeds, check whether the inputs can predict the site, train models on age, sex and site only, use permutation tests, and report bootstrap confidence intervals. The notebook also includes an analysis of model performance at the two weakest sites, KKI and Peking_2.
 
+**Site audits and confound checks.** To see whether the inputs give away where a child came from, we also train models whose label is the hospital (ADHD-200) or the state (NSCH) instead of ADHD. These use stratified 5-fold cross-validation, balanced accuracy, Cohen's kappa and permutation tests. We also train confound-only models (age, sex and site) and check whether adding the site helps only on sites the model has already seen.
+
 **NSCH.** We compare logistic regression, linear SVM, random forest, gradient boosting and other models. Inputs are split into early-signal features and features related to an existing diagnosis (answers a parent may give because the child already has a diagnosis). Treatment and medication questions are never used. Besides mixed-state and unseen-state testing, we also hold out 11 states from the start and test on a later year (train on 2023–2024, test on 2025). The decision threshold is chosen using training states only. We also check calibration, differences in ADHD rates between states, and fairness across groups.
 
 All preprocessing is fitted inside the training folds only, and the random seed is 42 throughout.
@@ -78,8 +80,19 @@ All numbers below come from the notebook outputs and use the unseen-site test un
 | Brain MRI connectivity, logistic regression (768 children) | 0.632 | 0.516 |
 | Phenotypic data: age, sex, handedness, IQ, logistic regression (947 children) | 0.721 | 0.704 |
 | Same phenotypic data plus the site | 0.805 | 0.693 |
+| Site only | 0.698 | 0.518 |
+| Confound-only model: age, sex and site | 0.773 | 0.628 |
 
-Adding the site improves the mixed-site score but not the unseen-site score.
+Adding the site improves the mixed-site score but not the unseen-site score. Without the site, the phenotypic model loses only 0.020 (95% CI 0.010 to 0.029); with age, sex and site it loses 0.147 (95% CI 0.119 to 0.176). Mixed-site values are means over 10 seeds. The MRI model was run once and was not tuned.
+
+**Can the inputs tell where a child came from?**
+
+| Dataset | Label | Balanced accuracy | Chance level |
+|---|---|---|---|
+| ADHD-200 (age, sex, handedness, IQ) | Hospital (9 classes) | 0.314 | 0.111 |
+| NSCH (early-signal features) | State (51 classes) | 0.048 | 0.020 |
+
+In ADHD-200 the child's basic information identifies the hospital about as well as it identifies ADHD. In NSCH the survey answers barely identify the state. The hospital audit uses the phenotypic data only; the same audit on brain connectivity features has not been done yet.
 
 **NSCH (unseen states)**
 
@@ -93,6 +106,12 @@ Adding the site improves the mixed-site score but not the unseen-site score.
 \* Set N includes features related to an existing diagnosis (`memorycond`, `hcability`), so part of its gain likely comes from parents reporting symptoms of a diagnosis the child already has.
 
 The latest model uses early-signal features only. Its scores are lower, but it gives a fairer picture of how well ADHD can be predicted before a diagnosis. For reference, a model that always predicts "no ADHD" has a PR-AUC of 0.169. For every NSCH model, the difference between the mixed-state and unseen-state tests was less than 0.003 ROC-AUC.
+
+**Why some states do worse.** The five weakest states for the final model (Nevada, Oklahoma, California, Washington and Hawaii) have less reported ADHD (13.4% against 17.8% in the other states). Across all 51 states, precision rises with the state's ADHD rate (Spearman ρ = 0.70), while ranking quality does not. This points to label shift. A label-free correction did not fix it.
+
+**Comparison with a published NSCH model.** We rebuilt the model of Namasse et al. (2025) on NSCH 2024 (44,606 children aged 3–17, target: currently has ADHD). With the ADHD follow-up questions as inputs, every model scores close to 100%, because those questions are only asked when the child already has a diagnosis. Without these six ADHD items, the best model (XGBoost) reaches ROC-AUC 0.920, and it still works on unseen states (0.932), grouped state folds (0.930), unseen regions (0.928) and the next survey year (0.931). See `code/NSCH_Replication_and_Better_Features_Check.ipynb`.
+
+**Comparison with the designs of earlier NSCH studies.** Part III of the final notebook re-ran our own protocol with the kinds of inputs and class balancing used in earlier studies. Balancing the classes before the train/test split raised ROC-AUC from 0.899 to 0.979 for the same random forest. Under the unseen-state test, adding treatment and service items to set N raised ROC-AUC from 0.907 to 0.938, and adding the ADHD follow-up questions raised it to 1.000. Our own models never use these items, which is one reason our scores are lower than published ones.
 
 ## Selected Final Model
 
@@ -113,6 +132,18 @@ Our final model is **gradient boosting (`HistGradientBoostingClassifier`) on the
 
 **Limitations.** Some early-signal items (early developmental diagnoses, parent stress) may partly follow ADHD-like behavior. Precision is low, especially in states where reported ADHD is less common, and the label is a parent report rather than a clinical diagnosis. The model is for research only and must not be used to screen or diagnose children.
 
+## Answers to the Research Questions
+
+| Question | Short answer | Status |
+|---|---|---|
+| Main: does a model work on a hospital or state it has never seen? | It depends on whether the inputs encode the site. The brain MRI model and models that use the hospital did not transfer; models based on child characteristics or a standard survey did | Partly answered |
+| 1. Mixed-site vs unseen-site performance | Large drop for the brain MRI model (0.632 to 0.516) and for models that use the hospital (0.11–0.15); small drop with basic child information (0.020); no drop in NSCH (< 0.003 ROC-AUC) | Answered |
+| 2. The children or the data collection? | Weak sites and states are best explained by a different ADHD rate (label shift) and, for Peking_2, an almost all-boy sample. A label-free correction did not help. Scanner and head-motion differences could not be tested | Partly answered |
+| 3. Can the inputs tell the hospital or state? | Yes for ADHD-200 hospitals (about as well as they identify ADHD), barely for NSCH states. Not yet tested with brain connectivity features | Partly answered |
+| 4. ADHD, or age, sex and site? | In ADHD-200, age is mostly a hospital variable and the hospital helps only on hospitals already seen, while IQ and sex carry signal within hospitals. In NSCH, age and sex are weak and the state adds nothing. The highest NSCH scores come from answers that may follow a diagnosis. No result shows that a model detects ADHD itself rather than a recorded diagnosis | Partly answered |
+
+**Still to do:** a site audit on brain connectivity features; a stronger MRI connectivity model (for example tangent-space connectivity with nested tuning and at least 10 seeds), with a permutation test of its unseen-site score; head-motion checks; connectivity and phenotypic models on the same 768 children; and, after that, ComBat harmonization fitted on the training hospitals only. For NSCH, calibrating to each state's published ADHD rate and testing on the 2026 survey.
+
 ## Repository Structure
 
 GitHub repository: https://github.com/Eyasushewangizaw/adhd200_project_ML
@@ -126,6 +157,7 @@ code/
     NSCH_2024_2025_ADHD_Full_Analysis.ipynb
     NSCH_2023_2025_ADHD_Research.ipynb
     NSCH_2023_2025_ADHD_Better_Features.ipynb
+    NSCH_Replication_and_Better_Features_Check.ipynb
 data_set/
     ADHD200_CC200_TCs_filtfix/
     ADHD200_training_pheno/
@@ -147,6 +179,7 @@ data_set/
 | 3 | `NSCH_2024_2025_ADHD_Full_Analysis.ipynb` | NSCH 2024–2025 | First, longer NSCH analysis. It was written for the 2024–2025 files only and does not run unchanged on the three-year data, because the 2023 survey does not include the `moves` question |
 | 4 | `NSCH_2023_2025_ADHD_Research.ipynb` | NSCH 2023–2025 | First NSCH baseline: six models, four split methods, SHAP |
 | 5 | `NSCH_2023_2025_ADHD_Better_Features.ipynb` | NSCH 2023–2025 | Tests whether better features help more than extra tuning. It reads results from the final notebook, so run that one first |
+| 6 | `NSCH_Replication_and_Better_Features_Check.ipynb` | NSCH 2023–2025 | Part A: rebuilds our replication of a published NSCH model (Namasse et al., 2025) and tests it on unseen states and the next year. Part B: re-runs the Better Features notebook unchanged and saves its result files. The re-run matches the results reported in our paper to within 0.005 on every metric. The whole notebook takes about 45 minutes |
 
 ## How to Run
 
